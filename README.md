@@ -1,4 +1,4 @@
-# 📸 Instagram Reel Auto-Scroller
+# Instagram Reel Auto-Scroller
 
 A lightweight automation script that automatically plays and scrolls Instagram Reels.
 
@@ -8,7 +8,7 @@ This tool is intended strictly for personal automation and productivity purposes
 
 ---
 
-## 🚀 Features
+## Features
 
 * **Persistent Chrome Profile:** Saves login details in a local profile (not in the code).
 * **Auto-Login:** Auto-detects the session after logging in once.
@@ -19,7 +19,7 @@ This tool is intended strictly for personal automation and productivity purposes
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 * Python
 * Selenium WebDriver
