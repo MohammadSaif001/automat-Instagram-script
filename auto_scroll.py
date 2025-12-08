@@ -66,12 +66,12 @@ print("Finding <body> element for scrolling...")
 
 body_element = driver.find_element(By.TAG_NAME, "body")
 
-reels_to_watch = 5 
+reels_to_watch = 10 #! number of reels will be played
 
 for i in range(reels_to_watch):
     print(f"\nReel #{i+1}")
     active_video = None
-    duration = 5.0 
+    duration = 5.0  # default duration
     
     try:
         # Wait for new video to load
@@ -118,7 +118,7 @@ for i in range(reels_to_watch):
 
     except Exception as e:
         print(f"Error finding video: {e}")
-        print("Failsafe: 5s wait kar raha hoon...")
+        print("Failsafe: i am waiting for 5 seconds...")
 
     #! Wait for the duration of the reel minus a small buffer
     wait_time = max(1.0, duration - 0.5) 
@@ -130,7 +130,7 @@ for i in range(reels_to_watch):
     body_element.send_keys(Keys.PAGE_DOWN)
 
     #small delay to allow next reel to load
-    time.sleep(1.5) 
+    time.sleep(0.5) 
 
 
 print(f"Finished watching {reels_to_watch} reels. Closing.")
