@@ -1,0 +1,11 @@
+insta_env/
+.git/
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+.env
+insta_profile_data/
+archive/

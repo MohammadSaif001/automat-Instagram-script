@@ -6,6 +6,8 @@ This project was built to minimize unnecessary screen time and eliminate the rep
 
 This tool is intended strictly for personal automation and productivity purposes.
 
+Legacy/experimental scripts are archived in the [archive](archive) folder. Main entry script is [auto_scroll.py](auto_scroll.py).
+
 ---
 
 ## Features
@@ -25,6 +27,41 @@ This tool is intended strictly for personal automation and productivity purposes
 * Selenium WebDriver
 * webdriver-manager
 * Chrome Browser
+
+---
+
+## Containerized Run (Docker)
+
+This project can run in containers using Docker Compose:
+
+- `app` container runs Python script (`auto_scroll.py`)
+- `selenium` container runs Chrome (`selenium/standalone-chrome`)
+
+### 1) Start
+
+```bash
+docker compose up --build
+```
+
+### 2) Manual login (first run)
+
+Open browser preview from Selenium container (no password):
+
+- `http://localhost:7900/?autoconnect=1&resize=scale`
+
+Log in to Instagram once. The browser profile is persisted in Docker volume `selenium_profile`, so next runs reuse session.
+
+### 3) Stop
+
+```bash
+docker compose down
+```
+
+To remove saved browser session/profile too:
+
+```bash
+docker compose down -v
+```
 
 ---
 

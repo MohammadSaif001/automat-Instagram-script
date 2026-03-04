@@ -14,19 +14,29 @@ from selenium.webdriver.common.keys import Keys
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path)
 
-PROFILE_PATH = os.path.join(Path(__file__).resolve().parent, "insta_profile_data")
+PROFILE_PATH = os.getenv(
+    "PROFILE_PATH",
+    os.path.join(Path(__file__).resolve().parent, "insta_profile_data")
+)
 if not os.path.exists(PROFILE_PATH):
-    print("🆕 Creating new Chrome profile folder...")
+    os.makedirs(PROFILE_PATH, exist_ok=True)
+    print("Creating new Chrome profile folder...")
 
 options = Options()
-options.add_argument(f"user-data-dir={PROFILE_PATH}")
 options.add_argument("--start-maximized")
 options.add_argument("--disable-blink-features=AutomationControlled")
 options.add_argument("--no-sandbox")
 options.add_argument("--disable-dev-shm-usage")
 options.page_load_strategy = "eager"
 
-driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+remote_url = os.getenv("SELENIUM_REMOTE_URL")
+if remote_url:
+    print(f"Using remote Selenium server: {remote_url}")
+    print("Running in remote mode: skipping custom Chrome profile path.")
+    driver = webdriver.Remote(command_executor=remote_url, options=options)
+else:
+    options.add_argument(f"user-data-dir={PROFILE_PATH}")
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
 wait = WebDriverWait(driver, 7)
 short_wait = WebDriverWait(driver, 2)
 
@@ -54,7 +64,7 @@ for txt in ["Not now", "Not Now"]:
     try:
         
         short_wait.until(EC.element_to_be_clickable((By.XPATH, f"//button[contains(text(), '{txt}')]"))).click()
-        print(f"⚙️ Closed popup: {txt}")
+        print(f"Closed popup: {txt}")
     except:
         pass
 

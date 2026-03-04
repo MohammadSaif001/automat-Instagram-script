@@ -1,0 +1,9 @@
+.env
+insta_env/
+insta_profile_data/
+archive/
+*.pkl
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

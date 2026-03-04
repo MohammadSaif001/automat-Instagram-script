@@ -1,0 +1,34 @@
+services:
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: insta-selenium
+    shm_size: 2gb
+    environment:
+      - SE_VNC_NO_PASSWORD=1
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4444/wd/hub/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    volumes:
+      - selenium_profile:/tmp/insta_profile_data
+
+  app:
+    build: .
+    container_name: insta-auto-scroll
+    depends_on:
+      selenium:
+        condition: service_healthy
+    environment:
+      - SELENIUM_REMOTE_URL=http://selenium:4444/wd/hub
+      - PROFILE_PATH=/tmp/insta_profile_data
+    volumes:
+      - ./:/app
+    command: python auto_scroll.py
+
+volumes:
+  selenium_profile:
